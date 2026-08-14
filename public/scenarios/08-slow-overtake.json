@@ -1,0 +1,27 @@
+{
+  "id": "08-slow-overtake",
+  "title": "Slow overtake astern",
+  "description": "Slow overtake from behind by a 60 kt ultralight, 34 kt closure — a long, slow-burning alert.",
+  "tags": [
+    "straight",
+    "single-target",
+    "overtake"
+  ],
+  "duration_min": 4.5,
+  "plan_scale_nmi": 3,
+  "ownship": {
+    "speed_kt": 27,
+    "heading_deg": 0
+  },
+  "intruders": [
+    {
+      "label": "ultralight",
+      "position_nmi": {
+        "x": -0.15,
+        "y": -1.81
+      },
+      "heading_deg": 13,
+      "speed_kt": 60
+    }
+  ]
+}

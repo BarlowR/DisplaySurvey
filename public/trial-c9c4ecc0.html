@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ring Display Trial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --panel:#0E1418; --panel-2:#161F25; --panel-3:#1D2830;
+  --edge:#26343D; --edge-hi:#3A4C57;
+  --ink:#D8E4EA; --ink-dim:#8098A5; --ink-faint:#5B707C;
+  --violet:#A24BEE; --good:#3ED37E; --bad:#FF2A22; --r:3px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(120% 80% at 50% -10%, #16232B 0%, var(--panel) 55%, #080C0F 100%);
+  color:var(--ink); font:400 16px/1.5 Inter,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; min-height:100vh;
+}
+.wrap{max-width:940px;margin:0 auto;padding:20px clamp(14px,2.2vw,20px) 40px}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+.small{font-size:13px;color:var(--ink-faint)}
+h1{font:500 22px/1.3 Inter,sans-serif;margin:14px 0 6px}
+h2{font:500 17px/1.3 Inter,sans-serif;margin:20px 0 8px}
+p{color:var(--ink-dim);max-width:64ch}
+.card{background:var(--panel-2);border:1px solid var(--edge);border-radius:var(--r);padding:18px;margin:16px 0}
+.btn{font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.05em;
+  background:var(--panel-3);color:var(--ink);border:1px solid var(--edge-hi);border-radius:var(--r);
+  padding:11px 16px;cursor:pointer}
+.btn:hover{background:#25333C;border-color:var(--violet)}
+.btn.primary{background:var(--violet);border-color:var(--violet);color:#0B0710}
+.btn.primary:hover{background:#B266F5}
+figure{margin:0 auto;background:#0A0F12;border:1px solid var(--edge);border-radius:var(--r);padding:14px;width:100%;max-width:440px}
+figure svg,figure canvas{display:block;width:100%;height:auto}
+label.cfg{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 'IBM Plex Mono',monospace;color:var(--ink-dim)}
+input[type=number]{width:70px;background:#0A0F12;border:1px solid var(--edge-hi);border-radius:var(--r);
+  color:var(--ink);font:600 13px 'IBM Plex Mono',monospace;padding:8px}
+/* trial time indicator */
+.timebar{max-width:440px;margin:14px auto 0;height:4px;background:var(--panel-3);
+  border-radius:2px;overflow:hidden}
+.timebar div{height:100%;width:0;background:var(--edge-hi)}
+#run-ffwd{color:var(--violet)}
+/* steering */
+.steer{display:flex;gap:14px;justify-content:center;margin-top:16px}
+.steer button{font:600 22px/1 'IBM Plex Mono',monospace;background:var(--panel-3);color:var(--ink);
+  border:1px solid var(--edge-hi);border-radius:var(--r);padding:18px 40px;cursor:pointer;
+  user-select:none;-webkit-user-select:none;touch-action:none}
+.steer button.held{background:var(--violet);border-color:var(--violet);color:#0B0710}
+.center{text-align:center}
+/* results table */
+table{border-collapse:collapse;width:100%;font:400 13px/1.5 'IBM Plex Mono',monospace}
+th,td{border:1px solid var(--edge);padding:7px 9px;text-align:right;white-space:nowrap}
+th{color:var(--ink-faint);font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:.08em}
+td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+.tblwrap{overflow-x:auto}
+.good{color:var(--good)} .bad{color:var(--bad)} .dim{color:var(--ink-faint)}
+.tag{font-size:10px;border:1px solid var(--edge-hi);border-radius:2px;padding:1px 5px;color:var(--ink-faint);margin-left:6px}
+/* legend */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.legend div{background:#0A0F12;border:1px solid var(--edge);border-radius:var(--r);padding:10px 12px;font:400 13px/1.6 'IBM Plex Mono',monospace}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;flex:1;min-width:200px;height:22px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--edge-hi);border-radius:2px}
+input[type=range]::-moz-range-track{height:3px;background:var(--edge-hi);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+  background:var(--violet);margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:var(--violet)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.stage2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:720px){.stage2{grid-template-columns:1fr}}
+.stage2 figure{max-width:none}
+.fatal{background:#2A1113;border:1px solid #FF2A22;border-radius:var(--r);
+  color:#FFB3AF;padding:16px;margin:18px 0;font-family:'IBM Plex Mono',monospace;font-size:13px;white-space:pre-wrap}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+[hidden]{display:none !important}
+a.plain{color:var(--ink-dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ========== intro ========== -->
+  <section id="s-intro">
+    <h1>Traffic display trial</h1>
+    <div class="card">
+      <p>You are flying straight ahead in a slow aircraft (27 kt). The ring ahead of you
+      is a traffic display: the top of the ring is straight ahead, and lights on the ring
+      indicate other aircraft nearby.</p>
+      <p><b style="color:var(--ink)">Your task:</b> in each trial, watch the display and steer
+      if — and only if — you think another aircraft will pass dangerously close. Try to make
+      the closest pass as wide as you can. Doing nothing is a valid choice.</p>
+      <p>Steer with the <b class="mono" style="color:var(--ink)">←</b> and
+      <b class="mono" style="color:var(--ink)">→</b> arrow keys (or A/D, or the on-screen
+      buttons). Hold to keep turning; release to roll out. You cannot change speed.</p>
+      <p>Hold <b class="mono" style="color:var(--ink)">↑</b> to fast-forward time 4×
+      through quiet stretches; release to return to real time. Trials where you
+      fast-forwarded are flagged in the results, since reaction times there are
+      not comparable.</p>
+      <p class="small">Each trial lasts 2½–5 minutes of simulated time and runs in real time.
+      What the colours and flashes mean is deliberately not explained — reading the display
+      is part of what is being tested. The key is revealed with your results at the end.</p>
+    </div>
+    <div class="row">
+      <label class="cfg">TURN RATE <input type="number" id="cfg-rate" value="20" min="5" max="45" step="1"> °/s</label>
+      <span class="spacer" style="flex:1"></span>
+      <button class="btn primary" id="b-begin">Begin trials</button>
+    </div>
+  </section>
+
+  <!-- ========== ready ========== -->
+  <section id="s-ready" hidden>
+    <div class="card center">
+      <h1 id="ready-title">Trial 1 of 15</h1>
+      <p class="center">Hands on the keys. The encounter starts immediately.</p>
+      <button class="btn primary" id="b-start">Start — or press Space</button>
+    </div>
+  </section>
+
+  <!-- ========== run ========== -->
+  <section id="s-run" hidden>
+    <figure>
+      <svg id="run-ring" viewBox="0 0 320 320" role="img" aria-label="LED ring display"></svg>
+    </figure>
+    <div class="timebar"><div id="run-fill"></div></div>
+    <div class="center mono small" style="margin-top:6px">
+      <span id="run-clock">T+00:00</span><span id="run-ffwd" hidden> ▶▶</span>
+    </div>
+    <div class="steer">
+      <button id="b-left" aria-label="Turn left">◀</button>
+      <button id="b-right" aria-label="Turn right">▶</button>
+    </div>
+  </section>
+
+  <!-- ========== results ========== -->
+  <section id="s-results" hidden>
+    <h1>Results</h1>
+    <div class="card">
+      <h2 style="margin-top:0">What the display was showing</h2>
+      <div class="legend">
+        <div><b>CPA mode</b> (predictive)<br>
+          <span class="dot" style="background:#FFF"></span>white steady — traffic's position now<br>
+          <span class="dot" style="background:#EAEA1F"></span>flashing — predicted close-pass bearing, ≥ 2 nmi<br>
+          <span class="dot" style="background:#FF2A22"></span>flashing — predicted close-pass bearing, &lt; 2 nmi<br>
+          <span class="dot" style="background:#22E6E4"></span>steady — nearby but diverging<br>
+          faster flashing = less than 1 minute away</div>
+        <div><b>Range mode</b> (present distance only)<br>
+          <span class="dot" style="background:#FF2A22"></span>steady — traffic inside 1 nmi<br>
+          <span class="dot" style="background:#EAEA1F"></span>steady — inside 3 nmi<br>
+          <span class="dot" style="background:#22E6E4"></span>steady — inside 6 nmi<br>
+          position on ring = traffic's bearing now</div>
+      </div>
+    </div>
+    <div class="card"><div class="tblwrap"><table id="tbl"></table></div>
+      <p class="small">Δ = your closest pass minus the closest pass had you flown straight.
+      Positive is better. |Δ| ≤ 0.1 nmi counts as no change. React = seconds from the first
+      lit LED to your first input. Dir = whether your first turn was away from the indicated
+      threat bearing. Rev = steering reversals. <span class="tag">ffwd</span> marks trials
+      where time was fast-forwarded (↑) — reaction times there are not comparable across
+      trials. <span class="tag">low agency</span> marks
+      scenarios where ownship can barely influence the geometry; they are excluded from the
+      aggregate verdict counts below.</p>
+    </div>
+    <div class="card"><h2 style="margin-top:0">By display mode</h2><div class="tblwrap"><table id="agg"></table></div></div>
+    <div class="row">
+      <button class="btn primary" id="b-download">Download results JSON</button>
+      <button class="btn" id="b-again">Run again (new randomization)</button>
+    </div>
+  </section>
+
+  <!-- ========== replay ========== -->
+  <section id="s-replay" hidden>
+    <div class="row" style="margin-bottom:12px">
+      <button class="btn" id="b-close-replay">← Results</button>
+      <span class="mono small" id="replay-title"></span>
+    </div>
+    <div class="stage2">
+      <figure><svg id="rp-ring" viewBox="0 0 320 320"></svg></figure>
+      <figure><canvas id="rp-plan" width="640" height="640"></canvas></figure>
+    </div>
+    <div class="card row">
+      <button class="btn" id="rp-play">Play</button>
+      <input type="range" id="rp-scrub" min="0" max="1000" value="0" step="1" aria-label="Replay time">
+      <span class="mono small" id="rp-clock" style="min-width:8ch">T+00:00</span>
+    </div>
+  </section>
+
+</div>
+
+<script src="ring-core.js"></script>
+<script src="scenarios-bundle.js"></script>
+<script>
+/* =====================================================================
+   RANDOMIZED TRIAL VIEW
+
+   The pilot sees only the ring and can steer. Everything downstream of
+   that one change follows the handoff's architecture note:
+
+   - Ownship is integrated at a FIXED 20 Hz step (STEP). Intruders stay
+     closed-form via intrAt().
+   - Input is recorded as a timeline of {step, input} events (input is
+     -1 left, 0 neutral, +1 right, applied before integrating that step).
+     A run is therefore deterministic: replay and scoring re-integrate
+     from t=0 through the recorded timeline. Nothing is seekable except
+     by re-integration.
+   - Scoring compares against the counterfactual baseline: the same
+     encounter re-run with an empty input timeline.
+   ===================================================================== */
+const {CONFIG, C, V, add, sub, mul, len, hdgToVec, wrap360,
+       displayState, intrAt, loadScenarios, mirrorInflated,
+       TRIAL, integrate, statesAt, analyze, scoreTrial,
+       buildRing, paintRing, paintPlan} = RingCore;
+
+const STEP = TRIAL.stepSec;
+
+/* Debug aids only: ?speed=5 accelerates simulated time, ?trials=3 caps
+   the session length, so a full session can be smoke-tested. Data
+   collected with either set is not a valid measurement — run real
+   subjects at the defaults. */
+const QS=new URLSearchParams(location.search);
+const SIMSPEED = Math.min(20, Math.max(1, parseFloat(QS.get('speed')) || 1));
+const MAXTRIALS = Math.max(0, parseInt(QS.get('trials')) || 0);   // 0 = all
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+/* ---------- trial plan ---------- */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* Random order; modes counterbalanced (half cpa, half range, shuffled);
+   independent 50% left/right mirror per trial. */
+function makePlan(n){
+  const order=shuffle([...Array(n).keys()]);
+  const modes=shuffle(order.map((_,i)=> i<Math.ceil(n/2)?'cpa':'range'));
+  const plan=order.map((scIdx,i)=>({scIdx, mode:modes[i], mirrored:Math.random()<0.5}));
+  return MAXTRIALS?plan.slice(0,MAXTRIALS):plan;
+}
+
+/* ---------- app state ---------- */
+let SCENARIOS=[], plan=[], records=[], cur=0, rate=20;
+const screens=['intro','ready','run','results','replay'];
+function show(name){ screens.forEach(s=>$('#s-'+s).hidden=(s!==name)); }
+
+const runLeds=buildRing($('#run-ring'));
+const rpLeds =buildRing($('#rp-ring'));
+
+/* ---------- live run ---------- */
+const live={active:false};
+function trialScenario(t){
+  const sc=SCENARIOS[t.scIdx];
+  return t.mirrored?mirrorInflated(sc):sc;
+}
+
+function startTrial(){
+  const t=plan[cur], sc=trialScenario(t);
+  live.sc=sc; live.mode=t.mode;
+  live.nSteps=Math.round(sc.dur*60/STEP);
+  live.n=0; live.acc=0; live.last=null;
+  live.own={p:{...sc.own.p},hdg:sc.own.hdg};
+  live.cmd=0; live.liveCmd=0; live.events=[];
+  live.ffwdOn=false; live.ffwdEvents=[];
+  live.active=true;
+  show('run');
+  requestAnimationFrame(runFrame);
+}
+
+/* Same stepping code path as integrate(): input change is recorded as an
+   event at the step it first applies, then the step is integrated. */
+function liveStep(){
+  if(live.liveCmd!==live.cmd){
+    live.events.push({step:live.n,input:live.liveCmd});
+    live.cmd=live.liveCmd;
+  }
+  /* log fast-forward spans in sim time — they invalidate reaction times */
+  if(held.up!==live.ffwdOn){
+    live.ffwdEvents.push({step:live.n,ffwd:held.up});
+    live.ffwdOn=held.up;
+  }
+  live.own.hdg=wrap360(live.own.hdg+live.cmd*rate*STEP);
+  const v=hdgToVec(live.own.hdg,live.sc.own.spd);
+  live.own.p=add(live.own.p,mul(v,STEP/3600));
+  live.n++;
+}
+
+function runFrame(ts){
+  if(!live.active) return;
+  requestAnimationFrame(runFrame);
+  if(live.last==null) live.last=ts;
+  live.acc+=Math.min(100,ts-live.last)/1000*SIMSPEED*(held.up?FFWD:1); live.last=ts;
+  while(live.acc>=STEP && live.n<live.nSteps){ liveStep(); live.acc-=STEP; }
+
+  const t=live.n*STEP/3600;
+  const own={p:live.own.p,hdg:live.own.hdg,spd:live.sc.own.spd,
+             v:hdgToVec(live.own.hdg,live.sc.own.spd)};
+  const states=live.sc.intrs.map(i=>{
+    const q=intrAt(i,t);
+    return displayState(own,{...i,p:q.p,hdg:q.hdg,v:hdgToVec(q.hdg,i.spd)},live.mode);
+  });
+  paintRing(runLeds,states,ts/1000);
+
+  const sec=live.n*STEP;
+  $('#run-fill').style.width=(live.n/live.nSteps*100)+'%';
+  $('#run-clock').textContent='T+'+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(Math.floor(sec%60)).padStart(2,'0');
+  $('#run-ffwd').hidden=!held.up;
+
+  if(live.n>=live.nSteps) endTrial();
+}
+
+function endTrial(){
+  live.active=false;
+  const t=plan[cur], sc=trialScenario(t);
+  const metrics=scoreTrial(sc,t.mode,rate,live.events);
+  records.push({trial:cur+1, scenarioId:sc.id, title:sc.title, agency:sc.agency,
+                mode:t.mode, mirrored:t.mirrored, turnRateDegSec:rate,
+                events:live.events,
+                ffwdEvents:live.ffwdEvents, usedFfwd:live.ffwdEvents.length>0,
+                ...metrics});
+  setInput(0); held.up=false;
+  cur++;
+  if(cur<plan.length){
+    $('#ready-title').textContent='Trial '+(cur+1)+' of '+plan.length;
+    show('ready');
+  }else{
+    renderResults(); show('results');
+  }
+}
+
+/* ---------- input ---------- */
+const FFWD=4;                       // time acceleration while ↑ is held
+const held={left:false,right:false,up:false};
+function setInput(v){ live.liveCmd=v; }
+function updateCmd(){
+  setInput((held.left?-1:0)+(held.right?1:0));
+  $('#b-left').classList.toggle('held',held.left);
+  $('#b-right').classList.toggle('held',held.right);
+}
+addEventListener('keydown',e=>{
+  if(e.repeat) return;
+  if(!$('#s-ready').hidden && (e.key===' '||e.key==='Enter')){ e.preventDefault(); startTrial(); return; }
+  if($('#s-run').hidden) return;
+  if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){ e.preventDefault(); held.left=true; updateCmd(); }
+  if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){ e.preventDefault(); held.right=true; updateCmd(); }
+  if(e.key==='ArrowUp'){ e.preventDefault(); held.up=true; }
+});
+addEventListener('keyup',e=>{
+  if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){ held.left=false; updateCmd(); }
+  if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){ held.right=false; updateCmd(); }
+  if(e.key==='ArrowUp'){ held.up=false; }
+});
+for(const [id,side] of [['b-left','left'],['b-right','right']]){
+  const b=$('#'+id);
+  b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);held[side]=true;updateCmd();});
+  const off=e=>{held[side]=false;updateCmd();};
+  b.addEventListener('pointerup',off); b.addEventListener('pointercancel',off);
+}
+
+/* ---------- results ---------- */
+const fmt=(v,d,unit)=> v==null?'<span class="dim">—</span>':v.toFixed(d)+(unit||'');
+function renderResults(){
+  $('#tbl').innerHTML=
+    '<tr><th>#</th><th>Scenario</th><th>Mode</th><th>Straight</th><th>You</th><th>Δ nmi</th>'+
+    '<th>Verdict</th><th>React</th><th>Dir</th><th>Rev</th><th>&lt;0.5</th><th></th></tr>'+
+    records.map((r,i)=>{
+      const v=r.verdict==='improved'?'<span class="good">improved</span>'
+             :r.verdict==='worsened'?'<span class="bad">worsened</span>'
+             :'<span class="dim">no change</span>';
+      const dir=r.dirCorrect==null?'<span class="dim">—</span>'
+              :r.dirCorrect?'<span class="good">away</span>':'<span class="bad">into</span>';
+      return '<tr><td>'+r.trial+'</td>'+
+        '<td>'+esc(r.title)+(r.mirrored?' <span class="tag">mirrored</span>':'')+
+          (r.agency==='low'?' <span class="tag">low agency</span>':'')+
+          (r.usedFfwd?' <span class="tag">ffwd</span>':'')+'</td>'+
+        '<td>'+r.mode+'</td>'+
+        '<td>'+r.baselineMin.toFixed(2)+'</td>'+
+        '<td>'+r.minRange.toFixed(2)+'</td>'+
+        '<td>'+(r.delta>=0?'+':'')+r.delta.toFixed(2)+'</td>'+
+        '<td>'+v+'</td>'+
+        '<td>'+fmt(r.reaction,1,' s')+'</td>'+
+        '<td>'+dir+'</td>'+
+        '<td>'+r.reversals+'</td>'+
+        '<td>'+(r.inside?'<span class="bad">YES</span>':'no')+'</td>'+
+        '<td><button class="btn" style="padding:5px 10px" onclick="openReplay('+i+')">Replay</button></td></tr>';
+    }).join('');
+
+  const modes=['cpa','range'];
+  $('#agg').innerHTML=
+    '<tr><th>Mode</th><th>Trials</th><th>Improved</th><th>No change</th><th>Worsened</th>'+
+    '<th>Mean Δ</th><th>Mean react</th><th>Turned into</th><th>Low-agency</th></tr>'+
+    modes.map(m=>{
+      const all=records.filter(r=>r.mode===m);
+      const rs=all.filter(r=>r.agency!=='low');
+      const n=k=>rs.filter(r=>r.verdict===k).length;
+      const mean=(arr,f)=>{const v=arr.map(f).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b)/v.length:null;};
+      return '<tr><td>'+m+'</td><td>'+all.length+'</td>'+
+        '<td>'+n('improved')+'</td><td>'+n('no change')+'</td>'+
+        '<td>'+(n('worsened')?'<span class="bad">'+n('worsened')+'</span>':'0')+'</td>'+
+        '<td>'+fmt(mean(rs,r=>r.delta),2,' nmi')+'</td>'+
+        '<td>'+fmt(mean(all.filter(r=>!r.usedFfwd),r=>r.reaction),1,' s')+'</td>'+
+        '<td>'+all.filter(r=>r.dirCorrect===false).length+'</td>'+
+        '<td class="dim">'+all.filter(r=>r.agency==='low').length+' excluded</td></tr>';
+    }).join('');
+}
+
+$('#b-download').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify({
+    generated:new Date().toISOString(),
+    turnRateDegSec:rate, stepSec:STEP,
+    deltaThresholdNmi:TRIAL.deltaNmi, closeFlagNmi:TRIAL.closeNmi,
+    config:CONFIG, trials:records
+  },null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='trial-results-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+  a.click(); URL.revokeObjectURL(a.href);
+});
+$('#b-again').addEventListener('click',()=>{
+  records=[]; cur=0; plan=makePlan(SCENARIOS.length);
+  $('#ready-title').textContent='Trial 1 of '+plan.length;
+  show('ready');
+});
+
+/* ---------- replay: re-integrate through the recorded timeline ---------- */
+const rp={};
+function openReplay(i){
+  const r=records[i];
+  const base=SCENARIOS.find(s=>s.id===r.scenarioId);
+  const sc=r.mirrored?mirrorInflated(base):base;
+  rp.sc=sc; rp.mode=r.mode;
+  rp.track=integrate(sc,r.turnRateDegSec,r.events);
+  rp.n=0; rp.playing=false; rp.last=null;
+  $('#replay-title').textContent=r.title+' · '+r.mode+(r.mirrored?' · mirrored':'')+
+    ' · Δ '+(r.delta>=0?'+':'')+r.delta.toFixed(2)+' nmi';
+  $('#rp-scrub').value=0; $('#rp-play').textContent='Play';
+  show('replay'); paintReplay(performance.now());
+}
+window.openReplay=openReplay;
+
+function paintReplay(wallMs){
+  const {targets,own}=statesAt(rp.sc,rp.mode,rp.track,rp.n);
+  paintRing(rpLeds,targets.map(x=>x.st),wallMs/1000);
+  paintPlan($('#rp-plan'),own,targets,rp.sc.scale,rp.mode);
+  const sec=rp.n*STEP;
+  $('#rp-clock').textContent='T+'+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(Math.floor(sec%60)).padStart(2,'0');
+}
+function rpFrame(ts){
+  if($('#s-replay').hidden) return;
+  requestAnimationFrame(rpFrame);
+  if(rp.playing){
+    if(rp.last==null) rp.last=ts;
+    rp.n=Math.min(rp.track.length-1, rp.n+Math.round((ts-rp.last)/1000/STEP));
+    if(rp.n>=rp.track.length-1){ rp.playing=false; $('#rp-play').textContent='Replay'; }
+    rp.last=ts;
+    $('#rp-scrub').value=Math.round(rp.n/(rp.track.length-1)*1000);
+  }
+  paintReplay(ts);
+}
+$('#rp-play').addEventListener('click',()=>{
+  if(rp.n>=rp.track.length-1) rp.n=0;
+  rp.playing=!rp.playing; rp.last=null;
+  $('#rp-play').textContent=rp.playing?'Pause':'Play';
+  if(rp.playing) requestAnimationFrame(rpFrame);
+});
+$('#rp-scrub').addEventListener('input',e=>{
+  rp.playing=false; $('#rp-play').textContent='Play';
+  rp.n=Math.round((+e.target.value/1000)*(rp.track.length-1));
+  paintReplay(performance.now());
+});
+$('#b-close-replay').addEventListener('click',()=>show('results'));
+
+/* ---------- boot ---------- */
+$('#b-begin').addEventListener('click',()=>{
+  rate=Math.min(45,Math.max(5,+$('#cfg-rate').value||20));
+  plan=makePlan(SCENARIOS.length); records=[]; cur=0;
+  $('#ready-title').textContent='Trial 1 of '+plan.length;
+  show('ready');
+});
+$('#b-start').addEventListener('click',startTrial);
+
+loadScenarios().then(list=>{ SCENARIOS=list; }).catch(e=>{
+  const d=document.createElement('div');
+  d.className='fatal';
+  d.textContent='SCENARIO LOAD FAILED\n\n'+e.message+
+    '\n\nFix the scenario JSON (scenarios/) and run `node build-scenarios.js`.';
+  document.querySelector('.wrap').prepend(d);
+  $('#b-begin').disabled=true;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ring Traffic Display</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --panel:#0E1418; --panel-2:#161F25; --panel-3:#1D2830;
+  --edge:#26343D; --edge-hi:#3A4C57;
+  --ink:#D8E4EA; --ink-dim:#8098A5; --ink-faint:#5B707C;
+  --violet:#A24BEE; --r:3px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(120% 80% at 50% -10%, #16232B 0%, var(--panel) 55%, #080C0F 100%);
+  color:var(--ink); font:400 16px/1.5 Inter,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; min-height:100vh;
+}
+.wrap{max-width:940px;margin:0 auto;padding:20px clamp(14px,2.2vw,20px) 40px}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+.small{font-size:13px;color:var(--ink-faint)}
+
+/* menu bar */
+.menu{display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  background:var(--panel-2);border:1px solid var(--edge);border-radius:var(--r);
+  padding:10px 12px;margin:18px 0}
+.seg{display:inline-flex;border:1px solid var(--edge-hi);border-radius:var(--r);overflow:hidden}
+.seg button{font:600 12px/1 'IBM Plex Mono',monospace;background:transparent;color:var(--ink-dim);
+  border:0;border-right:1px solid var(--edge-hi);padding:10px 15px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--violet);color:#0B0710}
+/* scenario list: numbered buttons (title + description in the tooltip),
+   wraps to as many rows as the manifest needs */
+.scen{display:flex;flex-wrap:wrap;gap:6px}
+.scen button{font:600 12px/1 'IBM Plex Mono',monospace;background:var(--panel-3);color:var(--ink-dim);
+  border:1px solid var(--edge-hi);border-radius:var(--r);padding:10px 0;min-width:34px;
+  text-align:center;cursor:pointer}
+.scen button:hover{border-color:var(--violet)}
+.scen button[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#0B0710}
+.sw{display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none;
+  font:600 12px/1 'IBM Plex Mono',monospace;color:var(--ink-dim);padding:6px 2px}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw i{width:38px;height:21px;border-radius:11px;background:#0A0F12;border:1px solid var(--edge-hi);
+  position:relative;transition:.15s;flex:none}
+.sw i::after{content:'';position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;
+  background:var(--ink-faint);transition:.15s}
+.sw input:checked + i{background:rgba(162,75,238,.3);border-color:var(--violet)}
+.sw input:checked + i::after{transform:translateX(17px);background:var(--violet)}
+.sw input:focus-visible + i{outline:2px solid var(--violet);outline-offset:2px}
+.spacer{flex:1}
+a.plain{color:var(--ink-dim);font:600 12px/1 'IBM Plex Mono',monospace;text-decoration:none;
+  border:1px solid var(--edge-hi);border-radius:var(--r);padding:10px 14px}
+a.plain:hover{border-color:var(--violet);color:var(--ink)}
+
+/* stage */
+.stage{display:grid;grid-template-columns:1fr;gap:16px;justify-items:center}
+.stage.geo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-items:stretch}
+@media(max-width:720px){.stage.geo{grid-template-columns:1fr}}
+figure{margin:0;background:#0A0F12;border:1px solid var(--edge);border-radius:var(--r);padding:14px;width:100%;max-width:420px}
+.stage.geo figure{max-width:none}
+figure svg,figure canvas{display:block;width:100%;height:auto}
+
+/* transport */
+.transport{background:var(--panel-2);border:1px solid var(--edge);border-radius:var(--r);
+  padding:14px;margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.05em;
+  background:var(--panel-3);color:var(--ink);border:1px solid var(--edge-hi);border-radius:var(--r);
+  padding:11px 16px;cursor:pointer}
+.btn:hover{background:#25333C;border-color:var(--violet)}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;flex:1;min-width:200px;height:22px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--edge-hi);border-radius:2px}
+input[type=range]::-moz-range-track{height:3px;background:var(--edge-hi);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+  background:var(--violet);margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:var(--violet)}
+input[type=range]:focus-visible{outline:2px solid var(--violet);outline-offset:4px}
+
+/* readout */
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:14px}
+.readout div{background:#0A0F12;border:1px solid var(--edge);border-radius:var(--r);padding:8px 10px}
+.readout b{display:block;font:600 10px/1 'IBM Plex Mono',monospace;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--ink-faint);margin-bottom:5px}
+.readout span{font-family:'IBM Plex Mono',monospace;font-size:14px}
+
+/* scenario loading failure — fail loudly, never silently */
+.fatal{background:#2A1113;border:1px solid #FF2A22;border-radius:var(--r);
+  color:#FFB3AF;padding:16px;margin:18px 0;font-family:'IBM Plex Mono',monospace;font-size:13px;
+  white-space:pre-wrap}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="menu">
+    <div class="seg" role="group" aria-label="Display mode">
+      <button data-mode="cpa" aria-pressed="true">CPA</button>
+      <button data-mode="range" aria-pressed="false">Range</button>
+    </div>
+    <label class="sw"><input type="checkbox" id="t-geo"><i></i>Geometry</label>
+    <div class="spacer"></div>
+    <div class="scen" role="group" aria-label="Scenario" id="sc-buttons"><span class="small">loading scenarios…</span></div>
+  </div>
+
+  <div class="stage" id="stage">
+    <figure>
+      <svg id="ring" viewBox="0 0 320 320" role="img" aria-label="LED ring display"></svg>
+    </figure>
+    <figure id="geo-fig" hidden>
+      <canvas id="plan" width="640" height="640" role="img" aria-label="Plan view"></canvas>
+    </figure>
+  </div>
+
+  <div class="transport">
+    <button class="btn" id="play">Pause</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0" step="1" aria-label="Scenario time">
+    <span class="mono small" id="clock" style="min-width:8ch">T+00:00</span>
+    <div class="seg" role="group" aria-label="Playback speed">
+      <button data-speed="1" aria-pressed="true">1×</button>
+      <button data-speed="4" aria-pressed="false">4×</button>
+      <button data-speed="10" aria-pressed="false">10×</button>
+    </div>
+  </div>
+
+  <div class="readout" id="readout" hidden></div>
+</div>
+
+<script src="ring-core.js"></script>
+<script src="scenarios-bundle.js"></script>
+<script>
+/* =====================================================================
+   RING TRAFFIC DISPLAY — device viewer
+
+   Display logic, kinematics and painting live in ring-core.js (shared
+   with the trial page and the Node tooling). Scenarios live in scenarios/
+   as JSON, fetched via scenarios/index.json when served over http and
+   falling back to scenarios-bundle.js on file://.
+   ===================================================================== */
+const {C, add, sub, mul, len, hdgToVec,
+       displayState, intrAt, loadScenarios,
+       buildRing, paintRing, paintPlan} = RingCore;
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const leds=buildRing($('#ring'));
+let SCENARIOS=[], sc=null, t=0, speed=1, playing=true, last=0, geo=false, mode='cpa';
+
+const at=()=>{
+  const h=t/3600;
+  const own={...sc.own, p:add(sc.own.p, mul(sc.own.v, h))};
+  const targets=sc.intrs.map(i=>{
+    const s=intrAt(i,h);
+    const intr={...i, hdg:s.hdg, p:s.p, v:hdgToVec(s.hdg,i.spd)};
+    return {intr, st:displayState(own,intr,mode)};
+  });
+  return {own,targets};
+};
+
+const bandOf=st=> st.color===C.red?'RED' : st.color===C.amber?'AMBER'
+               : st.color===C.cyan?'CYAN' : 'DARK';
+
+function frame(ts){
+  requestAnimationFrame(frame);
+  if(!sc) return;
+  if(!last) last=ts;
+  const dt=Math.min(.1,(ts-last)/1000); last=ts;
+  if(playing){
+    t+=dt*speed;
+    if(t>=sc.dur*60){ t=sc.dur*60; playing=false; $('#play').textContent='Replay'; }
+    $('#scrub').value=Math.round(t/(sc.dur*60)*1000);
+  }
+  const {own,targets}=at();
+  paintRing(leds, targets.map(x=>x.st), ts/1000);
+  if(geo) paintPlan($('#plan'), own, targets, sc.scale, mode);
+  $('#clock').textContent='T+'+String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+  if(!geo) return;
+
+  if(targets.length===1){
+    const {intr,st}=targets[0], closure=len(sub(intr.v,own.v));
+    $('#readout').innerHTML=
+      '<div><b>Scenario</b><span>'+esc(sc.title)+'</span></div>'+
+      '<div><b>Range</b><span>'+st.range.toFixed(2)+' nm</span></div>'+
+      '<div><b>Traffic brg</b><span>'+String(Math.round(st.nowB)).padStart(3,'0')+'°</span></div>'+
+      (mode==='cpa'
+        ? '<div><b>CPA brg</b><span>'+(st.cpaB==null?'—':String(Math.round(st.cpaB)).padStart(3,'0')+'°')+'</span></div>'+
+          '<div><b>Time to CPA</b><span>'+(st.tCpaMin==null?'diverging':st.tCpaMin.toFixed(1)+' min')+'</span></div>'+
+          '<div><b>CPA dist</b><span>'+st.dCpa.toFixed(2)+' nm</span></div>'
+        : '<div><b>Band</b><span style="color:'+(st.color||'#5B707C')+'">'+bandOf(st)+'</span></div>')+
+      '<div><b>Traffic spd</b><span>'+Math.round(intr.spd)+' kt</span></div>'+
+      '<div><b>Closure</b><span>'+Math.round(closure)+' kt</span></div>'+
+      '<div><b>Ring</b><span style="color:'+(st.color||'#5B707C')+'">'+(st.color?st.flash.toUpperCase():'DARK')+'</span></div>';
+  }else{
+    $('#readout').innerHTML=
+      '<div><b>Scenario</b><span>'+esc(sc.title)+'</span></div>'+
+      targets.map(({intr,st},i)=>
+      '<div><b>T'+(i+1)+' · '+Math.round(intr.spd)+' kt</b><span>'+
+      st.range.toFixed(2)+' nm · '+String(Math.round(st.nowB)).padStart(3,'0')+'°<br>'+
+      '<span style="color:'+(st.color||'#5B707C')+'">'+bandOf(st)+
+      (st.color&&st.flash!=='solid'?' '+st.flash:'')+'</span>'+
+      (mode==='cpa'&&st.tCpaMin!=null ? '<br>'+st.dCpa.toFixed(2)+' nm in '+st.tCpaMin.toFixed(1)+'m' : '')+
+      '</span></div>').join('');
+  }
+}
+requestAnimationFrame(frame);
+
+function loadScenario(i){
+  sc=SCENARIOS[i]; t=0; playing=true;
+  $('#play').textContent='Pause'; $('#scrub').value=0;
+}
+
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+function buildMenu(){
+  $('#sc-buttons').innerHTML=SCENARIOS.map((s,i)=>
+    '<button data-sc="'+i+'" aria-pressed="'+(i===0)+'" title="'+esc(s.title+' — '+s.description)+'">'+
+    (i+1)+'</button>').join('');
+  $$('[data-sc]').forEach(b=>b.addEventListener('click',()=>{
+    $$('[data-sc]').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true'); loadScenario(+b.dataset.sc);
+  }));
+}
+
+$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+  $$('[data-mode]').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true'); mode=b.dataset.mode;
+}));
+$$('[data-speed]').forEach(b=>b.addEventListener('click',()=>{
+  $$('[data-speed]').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true'); speed=+b.dataset.speed;
+}));
+$('#t-geo').addEventListener('change',e=>{
+  geo=e.target.checked;
+  $('#geo-fig').hidden=!geo; $('#readout').hidden=!geo;
+  $('#stage').classList.toggle('geo',geo);
+});
+$('#play').addEventListener('click',()=>{
+  if(!sc) return;
+  if(t>=sc.dur*60){ t=0; playing=true; }
+  else playing=!playing;
+  $('#play').textContent=playing?'Pause':'Play';
+});
+$('#scrub').addEventListener('input',e=>{
+  if(!sc) return;
+  t=(+e.target.value/1000)*sc.dur*60;
+  playing=false; $('#play').textContent='Play';
+});
+
+loadScenarios().then(list=>{
+  SCENARIOS=list; buildMenu(); loadScenario(0);
+}).catch(e=>{
+  const d=document.createElement('div');
+  d.className='fatal';
+  d.textContent='SCENARIO LOAD FAILED\n\n'+e.message+
+    '\n\nFix the scenario JSON (scenarios/) and run `node build-scenarios.js`.';
+  document.querySelector('.wrap').prepend(d);
+});
+</script>
+</body>
+</html>

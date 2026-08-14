@@ -1,0 +1,40 @@
+{
+  "id": "10-alert-resolves",
+  "title": "Red alert that resolves",
+  "description": "Converging head-on, then turns away at 35°/min and rolls out. Predicted CPA walks 0.3 → 4.4 nmi as the alert de-escalates — the case that flatters CPA mode.",
+  "tags": [
+    "manoeuvring",
+    "single-target",
+    "resolving"
+  ],
+  "duration_min": 4.5,
+  "plan_scale_nmi": 11,
+  "ownship": {
+    "speed_kt": 27,
+    "heading_deg": 0
+  },
+  "intruders": [
+    {
+      "label": "light single",
+      "position_nmi": {
+        "x": -0.6,
+        "y": 9
+      },
+      "heading_deg": 178,
+      "speed_kt": 110,
+      "legs": [
+        {
+          "turn_deg_per_min": 0,
+          "dur_min": 0.5
+        },
+        {
+          "turn_deg_per_min": 35,
+          "dur_min": 1.8
+        },
+        {
+          "turn_deg_per_min": 0
+        }
+      ]
+    }
+  ]
+}

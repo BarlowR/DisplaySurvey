@@ -1,0 +1,16 @@
+{
+  "name": "display-survey",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ring traffic display prototype: device viewer + randomized pilot trial",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "scenarios": "node build-scenarios.js",
+    "test": "node build-scenarios.js && node generate-fixture.js --check"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

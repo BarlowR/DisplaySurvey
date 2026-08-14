@@ -1,0 +1,27 @@
+{
+  "id": "04-head-on",
+  "title": "Head-on light single",
+  "description": "Head-on light single, 137 kt closure, 0.30 nmi CPA.",
+  "tags": [
+    "straight",
+    "single-target",
+    "head-on"
+  ],
+  "duration_min": 3,
+  "plan_scale_nmi": 6,
+  "ownship": {
+    "speed_kt": 27,
+    "heading_deg": 0
+  },
+  "intruders": [
+    {
+      "label": "light single",
+      "position_nmi": {
+        "x": -0.02,
+        "y": 4.57
+      },
+      "heading_deg": 175,
+      "speed_kt": 110
+    }
+  ]
+}

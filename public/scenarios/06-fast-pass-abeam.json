@@ -1,0 +1,27 @@
+{
+  "id": "06-fast-pass-abeam",
+  "title": "Fast close pass abeam",
+  "description": "Fast close pass abeam, 187 kt closure, 0.29 nmi — the bearing whips round the ring near CPA.",
+  "tags": [
+    "straight",
+    "single-target",
+    "high-closure"
+  ],
+  "duration_min": 2.5,
+  "plan_scale_nmi": 6,
+  "ownship": {
+    "speed_kt": 27,
+    "heading_deg": 0
+  },
+  "intruders": [
+    {
+      "label": "twin",
+      "position_nmi": {
+        "x": -0.82,
+        "y": 4.6
+      },
+      "heading_deg": 172,
+      "speed_kt": 160
+    }
+  ]
+}

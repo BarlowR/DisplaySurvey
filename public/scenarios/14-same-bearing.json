@@ -1,0 +1,35 @@
+{
+  "id": "14-same-bearing",
+  "title": "Same bearing, different fates",
+  "description": "Two targets on the same bearing with different outcomes: one misses by 2.98 nmi, one by 0.56. Tests 10° LED resolution directly.",
+  "tags": [
+    "straight",
+    "multi-target"
+  ],
+  "duration_min": 3,
+  "plan_scale_nmi": 7,
+  "ownship": {
+    "speed_kt": 27,
+    "heading_deg": 0
+  },
+  "intruders": [
+    {
+      "label": "light single",
+      "position_nmi": {
+        "x": 2.94,
+        "y": 5.06
+      },
+      "heading_deg": 253,
+      "speed_kt": 110
+    },
+    {
+      "label": "twin",
+      "position_nmi": {
+        "x": 2.55,
+        "y": 4.36
+      },
+      "heading_deg": 223,
+      "speed_kt": 130
+    }
+  ]
+}

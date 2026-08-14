@@ -1,0 +1,27 @@
+{
+  "id": "01-crossing-right-to-left",
+  "title": "Crossing right to left",
+  "description": "Light single crossing right to left ahead. Converging amber, 2.6 nmi CPA — an advisory that never escalates.",
+  "tags": [
+    "straight",
+    "single-target",
+    "crossing"
+  ],
+  "duration_min": 4,
+  "plan_scale_nmi": 8,
+  "ownship": {
+    "speed_kt": 27,
+    "heading_deg": 0
+  },
+  "intruders": [
+    {
+      "label": "light single",
+      "position_nmi": {
+        "x": 3.94,
+        "y": 5.28
+      },
+      "heading_deg": 252,
+      "speed_kt": 110
+    }
+  ]
+}

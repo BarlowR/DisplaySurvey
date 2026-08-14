@@ -1,0 +1,35 @@
+{
+  "id": "13-threat-and-nonthreat",
+  "title": "Threat + non-threat",
+  "description": "Two targets, well separated in bearing: one head-on threat, one departing non-threat.",
+  "tags": [
+    "straight",
+    "multi-target"
+  ],
+  "duration_min": 3,
+  "plan_scale_nmi": 6,
+  "ownship": {
+    "speed_kt": 27,
+    "heading_deg": 0
+  },
+  "intruders": [
+    {
+      "label": "light single",
+      "position_nmi": {
+        "x": -0.02,
+        "y": 4.57
+      },
+      "heading_deg": 175,
+      "speed_kt": 110
+    },
+    {
+      "label": "light single",
+      "position_nmi": {
+        "x": 1.5,
+        "y": 0.2
+      },
+      "heading_deg": 60,
+      "speed_kt": 110
+    }
+  ]
+}

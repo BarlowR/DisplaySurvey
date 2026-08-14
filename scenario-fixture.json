@@ -1,0 +1,316 @@
+{
+  "generated": "ground truth from ring-display-viewer.html",
+  "samples": 9,
+  "scenarios": [
+    {
+      "id": 1,
+      "mode": "cpa",
+      "targets": 1,
+      "dur": 4,
+      "seq": "aaaaaaacc",
+      "minRange": [
+        2.58
+      ]
+    },
+    {
+      "id": 2,
+      "mode": "cpa",
+      "targets": 1,
+      "dur": 3,
+      "seq": "cccccccdd",
+      "minRange": [
+        0.9
+      ]
+    },
+    {
+      "id": 3,
+      "mode": "cpa",
+      "targets": 1,
+      "dur": 3.5,
+      "seq": "rrrrrrccc",
+      "minRange": [
+        0.67
+      ]
+    },
+    {
+      "id": 4,
+      "mode": "cpa",
+      "targets": 1,
+      "dur": 3,
+      "seq": "rrrrrrccc",
+      "minRange": [
+        0.41
+      ]
+    },
+    {
+      "id": 5,
+      "mode": "cpa",
+      "targets": 1,
+      "dur": 4,
+      "seq": "aaaaaaccc",
+      "minRange": [
+        2.81
+      ]
+    },
+    {
+      "id": 6,
+      "mode": "cpa",
+      "targets": 1,
+      "dur": 2.5,
+      "seq": "rrrrrcccc",
+      "minRange": [
+        0.33
+      ]
+    },
+    {
+      "id": 7,
+      "mode": "cpa",
+      "targets": 1,
+      "dur": 5,
+      "seq": "ddddddddd",
+      "minRange": [
+        5.58
+      ]
+    },
+    {
+      "id": 8,
+      "mode": "cpa",
+      "targets": 1,
+      "dur": 4.5,
+      "seq": "rrrrrrccc",
+      "minRange": [
+        0.59
+      ]
+    },
+    {
+      "id": 9,
+      "mode": "cpa",
+      "targets": 1,
+      "dur": 4.5,
+      "seq": "aarrrrrrc",
+      "minRange": [
+        0.74
+      ]
+    },
+    {
+      "id": 10,
+      "mode": "cpa",
+      "targets": 1,
+      "dur": 4.5,
+      "seq": "rraaaacdd",
+      "minRange": [
+        4.67
+      ]
+    },
+    {
+      "id": 11,
+      "mode": "cpa",
+      "targets": 1,
+      "dur": 4,
+      "seq": "ccccarrrr",
+      "minRange": [
+        0.69
+      ]
+    },
+    {
+      "id": 12,
+      "mode": "cpa",
+      "targets": 1,
+      "dur": 3.5,
+      "seq": "crrccrrcc",
+      "minRange": [
+        1.36
+      ]
+    },
+    {
+      "id": 13,
+      "mode": "cpa",
+      "targets": 2,
+      "dur": 3,
+      "seq": "rrrrrrccc",
+      "minRange": [
+        0.41,
+        1.51
+      ]
+    },
+    {
+      "id": 14,
+      "mode": "cpa",
+      "targets": 2,
+      "dur": 3,
+      "seq": "rrrrrracc",
+      "minRange": [
+        2.98,
+        0.59
+      ]
+    },
+    {
+      "id": 15,
+      "mode": "cpa",
+      "targets": 4,
+      "dur": 3.5,
+      "seq": "rrrrrrrrr",
+      "minRange": [
+        1.58,
+        2.58,
+        1.36,
+        0.67
+      ]
+    },
+    {
+      "id": 1,
+      "mode": "range",
+      "targets": 1,
+      "dur": 4,
+      "seq": "dccccaaac",
+      "minRange": [
+        2.58
+      ]
+    },
+    {
+      "id": 2,
+      "mode": "range",
+      "targets": 1,
+      "dur": 3,
+      "seq": "raaaccccc",
+      "minRange": [
+        0.9
+      ]
+    },
+    {
+      "id": 3,
+      "mode": "range",
+      "targets": 1,
+      "dur": 3.5,
+      "seq": "dddcaarac",
+      "minRange": [
+        0.67
+      ]
+    },
+    {
+      "id": 4,
+      "mode": "range",
+      "targets": 1,
+      "dur": 3,
+      "seq": "ccaaarraa",
+      "minRange": [
+        0.41
+      ]
+    },
+    {
+      "id": 5,
+      "mode": "range",
+      "targets": 1,
+      "dur": 4,
+      "seq": "dccccaaac",
+      "minRange": [
+        2.81
+      ]
+    },
+    {
+      "id": 6,
+      "mode": "range",
+      "targets": 1,
+      "dur": 2.5,
+      "seq": "ccaarraac",
+      "minRange": [
+        0.33
+      ]
+    },
+    {
+      "id": 7,
+      "mode": "range",
+      "targets": 1,
+      "dur": 5,
+      "seq": "dddddcccd",
+      "minRange": [
+        5.58
+      ]
+    },
+    {
+      "id": 8,
+      "mode": "range",
+      "targets": 1,
+      "dur": 4.5,
+      "seq": "aaarrrrra",
+      "minRange": [
+        0.59
+      ]
+    },
+    {
+      "id": 9,
+      "mode": "range",
+      "targets": 1,
+      "dur": 4.5,
+      "seq": "dddccaarr",
+      "minRange": [
+        0.74
+      ]
+    },
+    {
+      "id": 10,
+      "mode": "range",
+      "targets": 1,
+      "dur": 4.5,
+      "seq": "dddcccccc",
+      "minRange": [
+        4.67
+      ]
+    },
+    {
+      "id": 11,
+      "mode": "range",
+      "targets": 1,
+      "dur": 4,
+      "seq": "aaccccaar",
+      "minRange": [
+        0.69
+      ]
+    },
+    {
+      "id": 12,
+      "mode": "range",
+      "targets": 1,
+      "dur": 3.5,
+      "seq": "aaaaaaaaa",
+      "minRange": [
+        1.36
+      ]
+    },
+    {
+      "id": 13,
+      "mode": "range",
+      "targets": 2,
+      "dur": 3,
+      "seq": "aaaaarraa",
+      "minRange": [
+        0.41,
+        1.51
+      ]
+    },
+    {
+      "id": 14,
+      "mode": "range",
+      "targets": 2,
+      "dur": 3,
+      "seq": "cccaarraa",
+      "minRange": [
+        2.98,
+        0.59
+      ]
+    },
+    {
+      "id": 15,
+      "mode": "range",
+      "targets": 4,
+      "dur": 3.5,
+      "seq": "aaaaaaraa",
+      "minRange": [
+        1.58,
+        2.58,
+        1.36,
+        0.67
+      ]
+    }
+  ]
+}

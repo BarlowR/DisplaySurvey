@@ -1,0 +1,61 @@
+---
+// Landing page for the deployed site. The viewer and trial are plain static
+// pages in public/ — see astro.config.mjs for why they sit outside the build.
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ring Traffic Display</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --panel:#0E1418; --panel-2:#161F25; --panel-3:#1D2830;
+  --edge:#26343D; --edge-hi:#3A4C57;
+  --ink:#D8E4EA; --ink-dim:#8098A5; --ink-faint:#5B707C;
+  --violet:#A24BEE; --r:3px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(120% 80% at 50% -10%, #16232B 0%, var(--panel) 55%, #080C0F 100%);
+  color:var(--ink); font:400 16px/1.5 Inter,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased; min-height:100vh;
+}
+.wrap{max-width:720px;margin:0 auto;padding:56px clamp(14px,2.2vw,20px) 40px}
+h1{font:500 26px/1.3 Inter,sans-serif;margin:0 0 8px}
+p.lead{color:var(--ink-dim);max-width:60ch;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+a.card{display:block;background:var(--panel-2);border:1px solid var(--edge);
+  border-radius:var(--r);padding:20px;text-decoration:none;color:var(--ink)}
+a.card:hover{border-color:var(--violet)}
+a.card b{display:block;font:600 13px/1 'IBM Plex Mono',monospace;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--violet);margin-bottom:10px}
+a.card span{color:var(--ink-dim);font-size:14px}
+footer{margin-top:36px;font:400 12px/1.6 'IBM Plex Mono',monospace;color:var(--ink-faint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ring Traffic Display</h1>
+  <p class="lead">Prototype of a wearable traffic display: a 36-LED ring showing
+  nearby aircraft as lit points, in two candidate encodings — predictive
+  (closest point of approach) and plain present-range. Comparing them is the
+  point of the prototype.</p>
+  <div class="cards">
+    <a class="card" href="/ring-display-viewer.html">
+      <b>Viewer</b>
+      <span>All 15 scripted encounters with playback controls, both display
+      modes, and an optional plan-view geometry panel with full readout.</span>
+    </a>
+    <!-- The pilot trial is deliberately unlisted: subjects get its URL
+         directly. See HANDOFF.md for the address. -->
+  </div>
+  <footer>Scenarios are JSON files in <code>scenarios/</code> ·
+  edit → <code>npm test</code> regenerates the bundle and guards the fixture</footer>
+</div>
+</body>
+</html>

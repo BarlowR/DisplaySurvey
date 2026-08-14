@@ -1,0 +1,39 @@
+{
+  "id": "11-departing-reverses",
+  "title": "Departing, then reverses",
+  "description": "Departing traffic that reverses: cyan for 90 seconds, then a standard-rate 180 back onto you.",
+  "tags": [
+    "manoeuvring",
+    "single-target"
+  ],
+  "duration_min": 4,
+  "plan_scale_nmi": 6,
+  "ownship": {
+    "speed_kt": 27,
+    "heading_deg": 0
+  },
+  "intruders": [
+    {
+      "label": "light single",
+      "position_nmi": {
+        "x": -1.5,
+        "y": 1.5
+      },
+      "heading_deg": 315,
+      "speed_kt": 110,
+      "legs": [
+        {
+          "turn_deg_per_min": 0,
+          "dur_min": 1.2
+        },
+        {
+          "turn_deg_per_min": -180,
+          "dur_min": 1.2
+        },
+        {
+          "turn_deg_per_min": 0
+        }
+      ]
+    }
+  ]
+}

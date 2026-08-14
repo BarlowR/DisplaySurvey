@@ -1,0 +1,29 @@
+{
+  "id": "03-jet-from-astern",
+  "title": "Jet from dead astern",
+  "description": "Jet overtaking from dead astern at 250 kt — 224 kt closure, 0.67 nmi pass. At 27 kt ownship can barely influence the geometry.",
+  "tags": [
+    "straight",
+    "single-target",
+    "overtake",
+    "high-closure"
+  ],
+  "agency": "low",
+  "duration_min": 3.5,
+  "plan_scale_nmi": 11,
+  "ownship": {
+    "speed_kt": 27,
+    "heading_deg": 0
+  },
+  "intruders": [
+    {
+      "label": "jet",
+      "position_nmi": {
+        "x": -2.8,
+        "y": -8.9
+      },
+      "heading_deg": 13,
+      "speed_kt": 250
+    }
+  ]
+}

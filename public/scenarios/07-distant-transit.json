@@ -1,0 +1,27 @@
+{
+  "id": "07-distant-transit",
+  "title": "Distant transit",
+  "description": "Distant transit, never inside 5.6 nmi. The false-alarm control: the display should stay quiet.",
+  "tags": [
+    "straight",
+    "single-target",
+    "false-alarm"
+  ],
+  "duration_min": 5,
+  "plan_scale_nmi": 14,
+  "ownship": {
+    "speed_kt": 27,
+    "heading_deg": 0
+  },
+  "intruders": [
+    {
+      "label": "turboprop",
+      "position_nmi": {
+        "x": 3.99,
+        "y": 11.11
+      },
+      "heading_deg": 170,
+      "speed_kt": 130
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "02-helicopter-past-and-opening",
+  "title": "Helicopter past, opening",
+  "description": "Helicopter already past and opening. Cyan advisory only, extinguishing as it opens beyond 5 nmi.",
+  "tags": [
+    "straight",
+    "single-target",
+    "diverging"
+  ],
+  "duration_min": 3,
+  "plan_scale_nmi": 7,
+  "ownship": {
+    "speed_kt": 27,
+    "heading_deg": 0
+  },
+  "intruders": [
+    {
+      "label": "helicopter",
+      "position_nmi": {
+        "x": -0.87,
+        "y": 0.23
+      },
+      "heading_deg": 300,
+      "speed_kt": 110
+    }
+  ]
+}

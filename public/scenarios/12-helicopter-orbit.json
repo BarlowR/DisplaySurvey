@@ -1,0 +1,32 @@
+{
+  "id": "12-helicopter-orbit",
+  "title": "Helicopter orbit",
+  "description": "Survey helicopter holding over a ground feature at 222°/min. Never closer than 1.32 nmi, but the CPA vector reverses twice per orbit — the case that damns CPA mode.",
+  "tags": [
+    "manoeuvring",
+    "single-target",
+    "false-alarm"
+  ],
+  "duration_min": 3.5,
+  "plan_scale_nmi": 3,
+  "ownship": {
+    "speed_kt": 27,
+    "heading_deg": 0
+  },
+  "intruders": [
+    {
+      "label": "helicopter",
+      "position_nmi": {
+        "x": 1.6,
+        "y": 1.1
+      },
+      "heading_deg": 90,
+      "speed_kt": 70,
+      "legs": [
+        {
+          "turn_deg_per_min": 222
+        }
+      ]
+    }
+  ]
+}

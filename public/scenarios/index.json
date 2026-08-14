@@ -1,0 +1,19 @@
+{
+  "scenarios": [
+    "01-crossing-right-to-left.json",
+    "02-helicopter-past-and-opening.json",
+    "03-jet-from-astern.json",
+    "04-head-on.json",
+    "05-crossing-left-to-right.json",
+    "06-fast-pass-abeam.json",
+    "07-distant-transit.json",
+    "08-slow-overtake.json",
+    "09-turning-in.json",
+    "10-alert-resolves.json",
+    "11-departing-reverses.json",
+    "12-helicopter-orbit.json",
+    "13-threat-and-nonthreat.json",
+    "14-same-bearing.json",
+    "15-four-targets.json"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "05-crossing-left-to-right",
+  "title": "Crossing left to right",
+  "description": "Mirror of the right-to-left crossing: light single crossing left to right, 2.8 nmi CPA.",
+  "tags": [
+    "straight",
+    "single-target",
+    "crossing"
+  ],
+  "duration_min": 4,
+  "plan_scale_nmi": 8,
+  "ownship": {
+    "speed_kt": 27,
+    "heading_deg": 0
+  },
+  "intruders": [
+    {
+      "label": "light single",
+      "position_nmi": {
+        "x": -4.19,
+        "y": 5.04
+      },
+      "heading_deg": 102,
+      "speed_kt": 110
+    }
+  ]
+}

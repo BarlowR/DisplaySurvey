@@ -1,0 +1,31 @@
+{
+  "id": "09-turning-in",
+  "title": "Steady turn onto you",
+  "description": "Steady 10°/min turn into you. Opens as a predicted 3.2 nmi miss, closes to 0.52 nmi.",
+  "tags": [
+    "manoeuvring",
+    "single-target"
+  ],
+  "duration_min": 4.5,
+  "plan_scale_nmi": 10,
+  "ownship": {
+    "speed_kt": 27,
+    "heading_deg": 0
+  },
+  "intruders": [
+    {
+      "label": "light single",
+      "position_nmi": {
+        "x": 6,
+        "y": 6
+      },
+      "heading_deg": 260,
+      "speed_kt": 110,
+      "legs": [
+        {
+          "turn_deg_per_min": -10
+        }
+      ]
+    }
+  ]
+}

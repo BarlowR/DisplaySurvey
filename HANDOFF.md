@@ -10,13 +10,12 @@ and the randomized trial view — are now built; see "What was built" at the end
 The project is an Astro site (`npm run dev` / `build` / `preview`), but the
 app itself is deliberately plain static files under `public/` — outside the
 build pipeline — so `file://` double-click still works and the Node tooling
-can `require()` the shared core. Astro contributes the dev server, the
-deployable `dist/`, and the landing page.
+can `require()` the shared core. Astro contributes the dev server and the
+deployable `dist/`. There is no landing page: the viewer IS the site root.
 
 | File | What it is |
 |---|---|
-| `src/pages/index.astro` | Landing page for the deployed site: links to the viewer and trial. |
-| `public/ring-display-viewer.html` | The device viewer. Also opens directly via double-click (see bundle note). |
+| `public/index.html` | The device viewer, served at `/`. Also opens directly via double-click (see bundle note). Mobile-friendly (touch targets, coarse-pointer slider). |
 | `public/trial-c9c4ecc0.html` | Randomized pilot trial: display only, steer with ←/→, counterfactual scoring, replay. **Deliberately unlisted** — no page links to it; give subjects the URL directly (`/trial-c9c4ecc0.html`). It also has no link out to the viewer, so subjects can't wander into the colour key mid-study. Renaming the file changes the URL. |
 | `public/ring-core.js` | Shared logic: display encoding, kinematics, scenario validation/inflation, trial integrator + scoring, painting. Loaded by both pages and `require()`-able from Node. |
 | `public/scenarios/*.json` | One file per scenario. `index.json` is the manifest that names them, in menu order. |
@@ -137,8 +136,8 @@ browser, `module.exports` in Node). Roughly in order:
 | `loadScenarios()` | Browser: fetch `scenarios/index.json` + files; fall back to `window.SCENARIO_BUNDLE` on `file://`. |
 | `buildRing()` / `paintRing()` / `paintPlan()` | Painting. Higher threat wins an LED collision; plan view is track-up and follows ownship. |
 
-`ring-display-viewer.html` keeps only the viewer app (menu, transport,
-readout, rAF loop). `trial.html` keeps only the trial state machine.
+`index.html` (the viewer) keeps only the viewer app (menu, transport,
+readout, rAF loop). The trial page keeps only the trial state machine.
 
 ### Scenario schema (JSON, one file per scenario)
 
@@ -294,7 +293,7 @@ they need revisiting:
 - Fixture regenerated after the port: **byte-identical**
   (`node generate-fixture.js --check` is the ongoing guard).
 
-## 2. Randomized trial view — done (`trial.html`)
+## 2. Randomized trial view — done (`public/trial-c9c4ecc0.html`)
 
 Implemented as specified: 20 Hz fixed-step ownship integrator, recorded
 `{step, input}` timeline, replay/scrub by re-integration, intruders still

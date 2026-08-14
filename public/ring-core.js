@@ -1,7 +1,7 @@
 /* =====================================================================
    ring-core.js — shared logic for the ring traffic display
 
-   Loaded by ring-display-viewer.html and the trial page via <script src>,
+   Loaded by index.html (the viewer) and the trial page via <script src>,
    and require()-able from Node (build-scenarios.js, generate-fixture.js).
 
    Everything here is closed-form in t and side-effect free. Painting

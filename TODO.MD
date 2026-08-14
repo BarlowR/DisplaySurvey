@@ -1,7 +1,8 @@
 # TODO
 
 Done this session: scenarios ported to JSON (`scenarios/` + manifest + `file://`
-bundle, fixture byte-identical) and the randomized trial view (`trial.html`:
+bundle, fixture byte-identical) and the randomized trial view (unlisted, see
+HANDOFF.md for its URL:
 20 Hz integrator, input timeline, counterfactual scoring, mirroring, replay,
 ↑ fast-forward, in-trial time bar). Details in HANDOFF.md → "What was built".
 
